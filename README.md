@@ -4,7 +4,10 @@ Multi-tenant B2B SaaS for restaurant reservation management. Staff (host, admini
 
 ## Demo
 
-Live demo: <https://cubierto.111x.co/platform/login>
+Live demo:
+
+- <https://cubierto.111x.co/login>: restaurant staff (host and administrator: the day-to-day screens)
+- <https://cubierto.111x.co/platform/login>: platform super-administrator (creates and manages restaurants; sees no reservations)
 
 To try it, request a username and password from <mao@111x.co>.
 

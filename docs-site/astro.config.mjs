@@ -7,6 +7,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'Cubierto',
+      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/maorodriguez/app-cubierto-mvp' }],
       // Pages link to each other relatively, and the app serves /docs/x without redirecting to /docs/x/: add the slash here.
       head: [{ tag: 'script', content: "if(!/(\\/|\\.html)$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash)" }],
       // Spanish is the root locale (no URL prefix). To add English: add `en: { label: 'English' }` here, put the pages in
@@ -14,6 +15,8 @@ export default defineConfig({
       // one `../` to the image paths of those pages (they sit one folder deeper).
       locales: { root: { label: 'Español', lang: 'es' } },
       sidebar: [
+        { slug: 'introduccion' },
+        { slug: 'demo' },
         { slug: 'tecnologias' },
         { slug: 'instalacion' },
         {
