@@ -1,0 +1,8 @@
+node_modules
+.output
+.tanstack
+data
+.env
+docs
+tmp
+docs-site

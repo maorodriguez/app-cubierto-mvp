@@ -1,0 +1,25 @@
+import type { notifications as es } from '../es/notifications.ts'
+
+export const notifications: Record<keyof typeof es, string> = {
+  'notification.created.title': 'New booking',
+  'notification.created.body': 'New booking from {name} for {shortDate} - {time} via {origin}',
+  'notification.updated.title': 'Booking updated',
+  'notification.updated.body': 'Booking for {name} updated: {shortDate} - {time}, table {table}',
+  'notification.cancelled.title': 'Booking cancelled',
+  'notification.cancelled.body': 'Booking for {name} for {shortDate} - {time} cancelled',
+  'notifications.title': 'Notifications',
+  'notifications.bell.unseen': 'Notifications, {count} unseen',
+  'notifications.clearAll': 'Clear all',
+  'notifications.search': 'Search...',
+  'notifications.searchLabel': 'Search notifications',
+  'notifications.delete': 'Delete notification: {title}',
+  'notifications.empty': 'There are no notifications.',
+  'notifications.noResults': 'No results',
+  'notification.unknownCustomer': 'customer',
+  'origin.phone': 'phone',
+  'origin.instagram': 'Instagram',
+  'origin.web': 'web',
+  'origin.google': 'Google',
+  'origin.metaAds': 'Meta Ads',
+  'origin.restaurant': 'restaurant',
+}

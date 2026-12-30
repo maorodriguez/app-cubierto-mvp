@@ -1,0 +1,4 @@
+# cross-spawn 7.0.6 has a command injection on Windows, fixed in 7.1.1.
+# Kept so that no dependency can bring the old one back.
+overrides:
+  cross-spawn: ^7.1.1

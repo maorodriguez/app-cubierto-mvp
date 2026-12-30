@@ -1,0 +1,21 @@
+// Password recovery: the email (rendered in the recipient's language) and the pages (keys `recovery.`).
+export const recovery = {
+  'recovery.email.subject': 'Recupera tu contraseña',
+  'recovery.email.body': 'Hola,\n\nRecibimos una solicitud para cambiar la contraseña de tu cuenta en {restaurant}.\n\nAbre este enlace para elegir una nueva (vale por 1 hora y solo se puede usar una vez):\n\n{link}\n\nSi no fuiste tú, ignora este mensaje: tu contraseña no cambia.',
+  'error.recovery.invalidLink': 'El enlace no es válido o ya venció. Pide uno nuevo.',
+  'error.recovery.throttled': 'Demasiadas solicitudes. Intenta de nuevo en {minutes} min.',
+  'recovery.link': '¿Olvidaste tu contraseña?',
+  'recovery.forgot.title': 'Recuperar contraseña',
+  'recovery.forgot.intro': 'Escribe el correo de tu cuenta y te enviaremos un enlace para elegir una contraseña nueva.',
+  'recovery.forgot.submit': 'Enviar enlace',
+  'recovery.forgot.sent': 'Si el correo pertenece a una cuenta activa, te enviamos un enlace. Vale por 1 hora.',
+  'recovery.back': 'Volver a ingresar',
+  'recovery.reset.title': 'Elige una contraseña nueva',
+  'recovery.reset.password': 'Contraseña nueva',
+  'recovery.reset.confirm': 'Repite la contraseña',
+  'recovery.reset.mismatch': 'Las contraseñas no coinciden.',
+  'recovery.reset.submit': 'Cambiar contraseña',
+  'recovery.reset.done': 'Tu contraseña cambió. Ya puedes ingresar.',
+  'recovery.reset.invalid': 'El enlace no es válido o ya venció.',
+  'recovery.reset.again': 'Pedir un enlace nuevo',
+} as const

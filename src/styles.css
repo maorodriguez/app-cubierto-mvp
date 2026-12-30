@@ -1,0 +1,113 @@
+@import 'tailwindcss';
+@import './themes/themes.css';
+@import './themes/fallback.css';
+
+/* Design tokens. Each color is `light-dark(<light>, <dark>)`: the browser picks the
+   side from the page's color scheme (`system` by default, forced by html[data-mode]); the two fixed QR colors are plain values. Themes (src/themes/themes.css)
+   override the role colors only; the default theme `classic` is defined here. */
+@theme {
+  --font-sans: 'Inter', 'Geist', ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: light-dark(#f7f7f5, #0f1216);
+  --color-surface: light-dark(#ffffff, #171b21);
+  --color-ink: light-dark(#111827, #f1f3f5);
+  --color-muted: light-dark(#6b7280, #9aa3af);
+  --color-line: light-dark(#ececea, #2d333b);
+  --color-libre: light-dark(#e5e7eb, #2b3038);
+  --color-scrim: light-dark(rgb(17 24 39 / 0.2), rgb(0 0 0 / 0.55));
+  --color-scrim-strong: light-dark(rgb(17 24 39 / 0.3), rgb(0 0 0 / 0.7));
+
+  /* Roles (what a theme redefines): primary = actions and active states, secondary = upcoming bookings and
+     informational accents, tertiary = walk-ins and secondary accents; each with the text color that sits on it. */
+  --color-primary: light-dark(#111827, #f1f3f5);
+  --color-on-primary: light-dark(#ffffff, #111827);
+  --color-secondary: light-dark(#3b82f6, #60a5fa);
+  --color-on-secondary: light-dark(#ffffff, #0b0f14);
+  --color-tertiary: light-dark(#8b5cf6, #a78bfa);
+  --color-on-tertiary: light-dark(#ffffff, #0b0f14);
+
+  /* Status colors keep their meaning in every theme. */
+  --color-sentada: light-dark(#10b981, #34d399);
+  --color-alerta: light-dark(#f59e0b, #fbbf24);
+  --color-cancelada: light-dark(#ef4444, #f87171);
+  --color-nuevo: light-dark(#3b82f6, #60a5fa); /* a survey still "Nuevo": fixed, since `secondary` changes with the theme */
+  --color-on-status: light-dark(#ffffff, #0b0f14);
+
+  /* Only for a QR image and its quiet zone: dark on white in every theme and mode, so that phones can read it. */
+  --color-qr-dark: #000000;
+  --color-qr-light: #ffffff;
+
+  --radius-control: 10px;
+  --radius-card: 16px;
+
+  --shadow-overlay: 0 8px 30px light-dark(rgb(17 24 39 / 0.12), rgb(0 0 0 / 0.5));
+}
+
+/* The page follows the device unless html[data-mode] forces light or dark; native controls and scrollbars follow too. */
+:root {
+  color-scheme: light dark;
+}
+html[data-mode='light'] {
+  color-scheme: light;
+}
+html[data-mode='dark'] {
+  color-scheme: dark;
+}
+
+/* Metrics charts: categorical colors in a fixed order (validated with the dataviz skill for both modes; they do not
+   change with the theme or when filtering). */
+:root {
+  --series-1: light-dark(#2a78d6, #3987e5);
+  --series-2: light-dark(#dd5b25, #d95926);
+  --series-3: light-dark(#0aa975, #199e70);
+  --series-4: light-dark(#ce8400, #c98500);
+  --series-5: light-dark(#dd719a, #d55181);
+  --series-6: light-dark(#008300, #008300);
+  /* The second band of the QR stripes: darker than series-2 in light, lighter in dark, so both bands are marks. */
+  --stripe-qr: light-dark(#9f421b, #eaa488);
+}
+
+/* Hatch of blocked tables on the floor plan. */
+:root {
+  --hatch-a: light-dark(#d1d5db, #3a4049);
+  --hatch-b: light-dark(#eceef1, #232830);
+}
+
+/* Forced colors drop backgrounds: selected toggles, tabs and the current page keep a visible outline (they also show a check mark). */
+@media (forced-colors: active) {
+  [aria-pressed='true'],
+  [aria-selected='true'],
+  [aria-current='page'] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
+/* Expanding the Map's panel must not move the page: scroll anchoring would follow the growing panel. Only while it toggles. */
+html:has([data-panel-toggling]) {
+  overflow-anchor: none;
+}
+
+/* Minimum 44px touch target for tablet use during service. */
+
+@utility touch-target {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* The theme swatches: two columns at most, each half the row less half its 0.25rem gap; one when that half would be under 8rem.
+   `min(100%, …)` lets a narrower box shrink the column instead of overflowing. */
+@utility theme-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8rem, calc(50% - 0.125rem))), 1fr));
+}
+
+/* Placeholders: unchanged in light; in dark they use the muted text color so they stay legible. */
+::placeholder {
+  color: light-dark(color-mix(in oklab, currentcolor 50%, transparent), var(--color-muted));
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}

@@ -1,0 +1,21 @@
+import type { es } from '../es/index.ts'
+import { common } from './common.ts'
+import { reservations } from './reservations.ts'
+import { customers } from './customers.ts'
+import { blacklist } from './blacklist.ts'
+import { tags } from './tags.ts'
+import { metrics } from './metrics.ts'
+import { settings } from './settings.ts'
+import { platform } from './platform.ts'
+import { domain } from './domain.ts'
+import { recovery } from './recovery.ts'
+import { errors } from './errors.ts'
+import { notifications } from './notifications.ts'
+import { shell } from './shell.ts'
+import { updates } from './updates.ts'
+import { events } from './events.ts'
+import { publicPage } from './public-page.ts'
+import { surveys } from './surveys.ts'
+
+// Same keys as Spanish: a missing or extra key is a compile error.
+export const en: Record<keyof typeof es, string> = { ...common, ...shell, ...errors, ...domain, ...notifications, ...reservations, ...customers, ...blacklist, ...tags, ...metrics, ...settings, ...platform, ...recovery, ...updates, ...events, ...publicPage, ...surveys }

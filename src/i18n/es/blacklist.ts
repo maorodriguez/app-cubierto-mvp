@@ -1,0 +1,23 @@
+// Spanish texts of the customer blacklist ("Lista negra").
+export const blacklist = {
+  'error.customer.blocked': 'El cliente está en la lista negra',
+  'error.customer.blockedWithReason': 'El cliente está en la lista negra: {reason}',
+  'customers.blacklist.badge': 'Lista negra',
+  'customers.blacklist.add': 'Añadir a lista negra',
+  'customers.blacklist.remove': 'Quitar de lista negra',
+  'customers.blacklist.addFor': 'Añadir a {name} a la lista negra',
+  'customers.blacklist.removeFor': 'Quitar a {name} de la lista negra',
+  'customers.blacklist.rowAction': 'Lista negra',
+  'customers.blacklist.title': 'Añadir a la lista negra',
+  'customers.blacklist.help': '{name} no podrá recibir nuevas reservas. Las reservas que ya tiene no cambian.',
+  'customers.blacklist.reason': 'Motivo (opcional)',
+  'customers.blacklist.reasonShown': 'Motivo de lista negra',
+  'customers.blacklist.confirm': 'Añadir a la lista negra',
+  'customers.blacklist.failed': 'No se pudo completar la operación. Intenta de nuevo.',
+  'customers.filters.blocked': 'Lista negra',
+  'customers.filters.blockedOnly': 'Solo lista negra',
+  'customers.filters.blockedNo': 'No en lista negra',
+  'export.customers.blocked': 'Lista negra',
+  'export.customers.blockedReason': 'Motivo de lista negra',
+  'export.reservations.blocked': 'Cliente en lista negra',
+} as const

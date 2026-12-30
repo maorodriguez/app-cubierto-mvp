@@ -1,0 +1,30 @@
+/* Predefined themes: each one redefines only the three roles (and the text on them), as `light-dark(<light>, <dark>)`.
+   The default theme `classic` is the @theme block in src/styles.css. The selectors match any element, so a swatch can preview a theme. Contrast of every combination is checked by
+   test/themes.test.ts; add a theme here, in src/themes/themes.ts and in the i18n catalogs (docs/themes.md). */
+
+[data-theme='ocean'] {
+  --color-primary: light-dark(#0b4f6c, #7dd3fc);
+  --color-on-primary: light-dark(#ffffff, #0b0f14);
+  --color-secondary: light-dark(#0369a1, #38bdf8);
+  --color-on-secondary: light-dark(#ffffff, #0b0f14);
+  --color-tertiary: light-dark(#6d28d9, #c4b5fd);
+  --color-on-tertiary: light-dark(#ffffff, #0b0f14);
+}
+
+[data-theme='forest'] {
+  --color-primary: light-dark(#166534, #86efac);
+  --color-on-primary: light-dark(#ffffff, #0b0f14);
+  --color-secondary: light-dark(#4d7c0f, #bef264);
+  --color-on-secondary: light-dark(#ffffff, #0b0f14);
+  --color-tertiary: light-dark(#0e7490, #38bdf8);
+  --color-on-tertiary: light-dark(#ffffff, #0b0f14);
+}
+
+[data-theme='sunset'] {
+  --color-primary: light-dark(#9a3412, #fdba74);
+  --color-on-primary: light-dark(#ffffff, #0b0f14);
+  --color-secondary: light-dark(#a21caf, #f0abfc);
+  --color-on-secondary: light-dark(#ffffff, #0b0f14);
+  --color-tertiary: light-dark(#4338ca, #a5b4fc);
+  --color-on-tertiary: light-dark(#ffffff, #0b0f14);
+}

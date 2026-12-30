@@ -1,0 +1,7 @@
+node_modules
+.output
+.tanstack
+data
+.env
+tmp
+docs/screenshots/
