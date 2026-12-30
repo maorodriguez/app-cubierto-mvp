@@ -15,6 +15,7 @@ Cubierto es una aplicación de gestión de reservas pensada para restaurantes. E
 - [Métricas](../uso/metricas/): cifras de reservas, walk-ins y escaneos del código QR.
 - [Página pública](../uso/pagina-publica/): los datos y el horario del restaurante, con su código QR.
 - [Configuración](../uso/configuracion/): la página pública, los horarios, las reglas de reserva, el seguimiento y las sesiones abiertas.
+- [Novedades](../uso/primeros-pasos/#novedades): avisos sobre funciones nuevas y mejoradas (solo administrador).
 
 ## Código abierto
 
