@@ -92,7 +92,7 @@ pnpm build
 pnpm preview   # http://127.0.0.1:4321
 ```
 
-`pnpm dev` in that folder serves it with live reload (no search). `.github/workflows/docs.yml` publishes it to GitHub Pages once the repository is on GitHub and Pages has "GitHub Actions" as its source.
+`pnpm dev` in that folder serves it with live reload (no search).
 
 ## Deployment
 

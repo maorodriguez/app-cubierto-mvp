@@ -4,7 +4,7 @@ import { registerHooks } from 'node:module'
 import { resolve } from 'node:path'
 
 // Response headers and compressed assets exist only in a build. What the config hands to Nitro is checked here: the plugins are stubbed, nothing is built.
-type NitroOptions = { compressPublicAssets?: boolean; publicAssets?: { baseURL: string; dir: string }[]; routeRules?: Record<string, { headers?: Record<string, string> }> }
+type NitroOptions = { compressPublicAssets?: boolean; publicAssets?: { baseURL: string; dir: string; fallthrough?: boolean }[]; routeRules?: Record<string, { headers?: Record<string, string> }> }
 
 const stubs: Record<string, string> = {
   vite: 'export const defineConfig = (c) => c',
@@ -25,7 +25,7 @@ test('built static assets are compressed ahead of time', () => {
 })
 
 test('the built documentation site is published at /docs', () => {
-  assert.deepEqual(nitro.publicAssets, [{ baseURL: '/docs', dir: resolve('docs-site/dist') }])
+  assert.deepEqual(nitro.publicAssets, [{ baseURL: '/docs', dir: resolve('docs-site/dist'), fallthrough: true }])
 })
 
 test('every route sends the security headers', () => {

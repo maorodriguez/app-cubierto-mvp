@@ -13,20 +13,19 @@ registerHooks({
   resolve: (specifier, context, next) => (specifier in stubs ? { url: `data:text/javascript,${encodeURIComponent(stubs[specifier])}`, shortCircuit: true } : next(specifier, context)),
 })
 
-const load = async (env: { DOCS_BASE?: string; DOCS_SITE?: string }, key: string): Promise<Astro> => {
+const load = async (env: { DOCS_BASE?: string }, key: string): Promise<Astro> => {
   delete process.env.DOCS_BASE
-  delete process.env.DOCS_SITE
   Object.assign(process.env, env)
   return (await import(new URL(`../docs-site/astro.config.mjs?${key}`, import.meta.url).href)).default
 }
 const plain = await load({}, 'plain')
 
-test('the docs take their base and host from the build variables, and name no host of their own', async () => {
+test('the docs take their base from the build variable, and name no host of their own', async () => {
   assert.equal(plain.base, undefined)
   assert.equal(plain.site, undefined)
-  const built = await load({ DOCS_BASE: '/docs', DOCS_SITE: 'https://example.com' }, 'built')
+  const built = await load({ DOCS_BASE: '/docs' }, 'built')
   assert.equal(built.base, '/docs')
-  assert.equal(built.site, 'https://example.com')
+  assert.equal(built.site, undefined)
 })
 
 test('a docs page opened without the trailing slash gets it, so its relative links stay under /docs', () => {
@@ -39,8 +38,8 @@ test('a docs page opened without the trailing slash gets it, so its relative lin
   }
   assert.deepEqual(run('/docs'), ['/docs/'])
   assert.deepEqual(run('/docs/uso/reservas', '?q=1', '#crear'), ['/docs/uso/reservas/?q=1#crear'])
-  // the GitHub Pages copy has another base
-  assert.deepEqual(run('/app-cubierto-mvp/roles'), ['/app-cubierto-mvp/roles/'])
+  // any other base works too
+  assert.deepEqual(run('/other-base/roles'), ['/other-base/roles/'])
   for (const pathname of ['/docs/', '/docs/uso/reservas/', '/docs/404.html']) assert.deepEqual(run(pathname), [], pathname)
 })
 

@@ -2,8 +2,7 @@ import { defineConfig } from 'astro/config'
 import starlight from '@astrojs/starlight'
 
 export default defineConfig({
-  // Both come from the publishing workflow (actions/configure-pages); unset for a local build.
-  site: process.env.DOCS_SITE || undefined,
+  // DOCS_BASE=/docs is set by the Dockerfile and by the local app build; unset for a standalone preview.
   base: process.env.DOCS_BASE || undefined,
   integrations: [
     starlight({

@@ -54,5 +54,11 @@ test('the built server serves the documentation site at /docs', { skip: built ? 
   }
   // Typed in capitals, the address still arrives.
   assert.equal((await get('/DOCS/')).headers.get('location'), '/docs/')
-  assert.equal((await get('/docs/no-such-page/')).status, 404)
+  // A wrong address gets the app's not-found page, not Nitro's JSON error.
+  // Redirects are followed: the app's router drops a trailing slash before it answers.
+  for (const path of ['/docs/uso', '/docs/no-such-page', '/docs/no-such-page/']) {
+    const res = await fetch(`http://127.0.0.1:${port}${path}`)
+    assert.equal(res.status, 404, path)
+    assert.match(res.headers.get('content-type') ?? '', /^text\/html/, path)
+  }
 })

@@ -24,7 +24,7 @@ export default defineConfig({
       plugins: ['./server/plugins/startup.ts'],
       compressPublicAssets: true, // built JS and CSS get .br and .gz copies; dynamic HTML is left to the proxy
       // The documentation site, if it was built with DOCS_BASE=/docs before this build (README); without it there is no /docs.
-      publicAssets: [{ baseURL: '/docs', dir: fileURLToPath(new URL('docs-site/dist', import.meta.url)) }],
+      publicAssets: [{ baseURL: '/docs', dir: fileURLToPath(new URL('docs-site/dist', import.meta.url)), fallthrough: true }], // a wrong address gets the app's not-found page
       routeRules: {
         '/**': { headers: securityHeaders },
         '/reset-password': { headers: { 'Referrer-Policy': 'no-referrer' } }, // the URL carries the recovery token

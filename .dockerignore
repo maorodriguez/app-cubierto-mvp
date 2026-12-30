@@ -3,6 +3,8 @@ node_modules
 .tanstack
 data
 .env
+**/.env
+**/.env.*
 docs
 tmp
 docs-site/node_modules
