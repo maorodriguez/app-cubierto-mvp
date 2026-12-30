@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import { nitro } from 'nitro/vite'
@@ -22,6 +23,8 @@ export default defineConfig({
     nitro({
       plugins: ['./server/plugins/startup.ts'],
       compressPublicAssets: true, // built JS and CSS get .br and .gz copies; dynamic HTML is left to the proxy
+      // The documentation site, if it was built with DOCS_BASE=/docs before this build (README); without it there is no /docs.
+      publicAssets: [{ baseURL: '/docs', dir: fileURLToPath(new URL('docs-site/dist', import.meta.url)) }],
       routeRules: {
         '/**': { headers: securityHeaders },
         '/reset-password': { headers: { 'Referrer-Policy': 'no-referrer' } }, // the URL carries the recovery token

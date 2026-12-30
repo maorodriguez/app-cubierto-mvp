@@ -74,9 +74,16 @@ docs/           Feature docs
 
 ### Documentation site
 
-Online: <https://maorodriguez.github.io/app-cubierto-mvp/>
+Online: <https://cubierto.111x.co/docs/>
 
-User documentation in Spanish (Astro Starlight) lives in [`docs-site/`](docs-site/), with its own `package.json`, lockfile and pnpm workspace: installing or building the app does not touch it. To preview it locally:
+User documentation in Spanish (Astro Starlight) lives in [`docs-site/`](docs-site/), with its own `package.json`, lockfile and pnpm workspace: installing the app does not touch it. The app serves it at `/docs`: the Dockerfile builds it, and a local build includes it only if it was built first, with that base:
+
+```bash
+(cd docs-site && pnpm install --frozen-lockfile && DOCS_BASE=/docs pnpm build)
+pnpm build
+```
+
+To preview it on its own (this build has no base: rebuild with `DOCS_BASE=/docs` before building the app):
 
 ```bash
 cd docs-site

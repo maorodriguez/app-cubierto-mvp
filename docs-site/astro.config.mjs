@@ -8,6 +8,8 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'Cubierto',
+      // Pages link to each other relatively, and the app serves /docs/x without redirecting to /docs/x/: add the slash here.
+      head: [{ tag: 'script', content: "if(!/(\\/|\\.html)$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash)" }],
       // Spanish is the root locale (no URL prefix). To add English: add `en: { label: 'English' }` here, put the pages in
       // src/content/docs/en/ with the same file names add `translations: { en: '…' }` to the group labels, and add
       // one `../` to the image paths of those pages (they sit one folder deeper).

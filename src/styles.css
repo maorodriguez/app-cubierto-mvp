@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import './themes/themes.css';
 @import './themes/fallback.css';
+@source not '../docs-site'; /* the documentation site styles itself: its text must not add classes here */
 
 /* Design tokens. Each color is `light-dark(<light>, <dark>)`: the browser picks the
    side from the page's color scheme (`system` by default, forced by html[data-mode]); the two fixed QR colors are plain values. Themes (src/themes/themes.css)

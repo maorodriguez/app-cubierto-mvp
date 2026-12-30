@@ -1,9 +1,19 @@
+# The documentation site, served by the app at /docs. Its own package.json and lockfile.
+FROM node:24-slim AS docs
+RUN corepack enable
+WORKDIR /docs
+COPY docs-site/package.json docs-site/pnpm-lock.yaml docs-site/pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile
+COPY docs-site ./
+RUN DOCS_BASE=/docs pnpm build
+
 FROM node:24-slim AS build
 RUN corepack enable
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY . .
+COPY --from=docs /docs/dist ./docs-site/dist
 RUN pnpm build
 
 FROM node:24-slim
