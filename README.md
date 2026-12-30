@@ -2,6 +2,12 @@
 
 Multi-tenant B2B SaaS for restaurant reservation management. Staff (host, administrator) run the floor from a web dashboard: table map, reservations, walk-ins, customer CRM and basic metrics. We (the platform) onboard each restaurant as an isolated tenant.
 
+## Demo
+
+Live demo: <https://cubierto.111x.co/platform/login>
+
+To try it, request a username and password from <mao@111x.co>.
+
 ## Stack
 
 - [TanStack Start](https://tanstack.com/start) + TanStack Router, React 19, Nitro
